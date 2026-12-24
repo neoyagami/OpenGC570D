@@ -47,6 +47,14 @@ and the required package relationship.
   but a DKMS build signed by a personal key is not equivalent to a
   distribution-built module signed by a recognized organizational key.
 
+For local Bazzite testing before the Universal Blue package is available,
+`scripts/build-bazzite-akmod-rpms.sh` builds the maintained AKMOD and common
+specs inside a disposable Fedora container. The resulting local RPMs can be
+layered with `rpm-ostree`; see `docs/bazzite/README.md`. This is intentionally
+kept separate from the portable `/var/lib/gc570d` installer and from the
+proposed Universal Blue prebuilt-KMOD pipeline. The existence of an inclusion
+request does not guarantee review, acceptance or delivery by Bazzite.
+
 Install the module under the distribution's normal module tree, for example:
 
 ```text

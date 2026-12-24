@@ -13,13 +13,20 @@ official AVerMedia project and is not endorsed by AVerMedia. Read
 [`NOTICE.md`](NOTICE.md) and [`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md)
 before redistributing it.
 
+> **Bazzite integration status:** the project is attempting to have the driver
+> reviewed and packaged through the official Universal Blue/Bazzite process.
+> The open requests do not mean that Bazzite or Universal Blue has accepted,
+> endorsed, scheduled or guaranteed inclusion. Until the module is actually
+> shipped by the distribution, Bazzite installation remains local and
+> user-managed. See the dedicated
+> [`Bazzite installation and maintenance guide`](docs/bazzite/README.md).
+
 > **Fork note:** this repo has a fork maintained by
 > [@eliseohh](https://github.com/eliseohh), forked from
 > [neoyagami/OpenGC570D](https://github.com/neoyagami/OpenGC570D). The driver
-> source is upstream's and unchanged; the only addition is the verified
-> CachyOS/Arch build note under
-> [Verified configurations](#verified-configurations). Upstream remains the
-> canonical project.
+> source remains upstream's; the fork-specific material covers the verified
+> CachyOS/Arch configuration and local Bazzite packaging workflow. Upstream
+> remains the canonical project.
 
 ## Why this project exists
 
@@ -240,6 +247,7 @@ Each source, script, and integration file starts with an SPDX
 | `scripts/` | Build-tree loading, installation, audio setup, status, and release checks |
 | `packaging/` | Fedora AKMOD/RPM specifications and Universal Blue integration proposal |
 | `config/` | systemd autoload and system-wide WirePlumber policy |
+| `docs/bazzite/` | Local AKMOD installation, kernel-update behavior, rollback and Bazzite troubleshooting |
 
 Packaging and maintenance information:
 
@@ -323,8 +331,15 @@ sudo ./scripts/install-portable.sh
 sudo reboot
 ```
 
-The module must be rebuilt after every kernel update. An unsigned out-of-tree
-module may be rejected by Secure Boot.
+The portable module must be rebuilt after every kernel update. On Bazzite with
+Secure Boot disabled, the standard Fedora AKMOD package-layering workflow can
+instead rebuild it automatically for new kernels. Build the maintained RPM
+specs in a disposable container with
+`./scripts/build-bazzite-akmod-rpms.sh`, then follow
+the dedicated [`OpenGC570D on Bazzite`](docs/bazzite/README.md) guide.
+An unsigned locally built module may be rejected by Secure Boot; the preferred
+long-term delivery is a prebuilt, signed KMOD from Universal Blue, but official
+acceptance or inclusion is not guaranteed.
 
 For immediate use without reboot, run `sudo gc570d-load`; the current desktop
 session may then need `gc570d-setup-pipewire` once to reload WirePlumber.
