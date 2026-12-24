@@ -8,6 +8,28 @@ approved OpenGC570D.
 This draft targets the `v1.0.6` source tag. Submit it only after that release
 has been published and the final tag has passed the RPM/AKMOD validation.
 
+The active initial submission deliberately remains on `v1.0.5` while Universal
+Blue decides whether the package fits the project. Do not replace it with this
+`v1.0.6` draft unless a maintainer requests the update or the initial package
+is accepted and ready for a separate version bump.
+
+## Integration tracking
+
+Monitor these public artifacts as one integration process:
+
+| Stage | Artifact | Watch for |
+| --- | --- | --- |
+| Scope and package request | [`ublue-os/packages#1426`](https://github.com/ublue-os/packages/issues/1426) | Maintainer guidance, acceptance criteria, labels, or a scope decision |
+| Package implementation | [`ublue-os/packages#1441`](https://github.com/ublue-os/packages/pull/1441) | Review activity, `safe-to-run`, CI results, requested changes, and merge or closure |
+| Community/process discussion | [Universal Blue Discourse topic 12764](https://universal-blue.discourse.group/t/is-ublue-os-akmods-the-right-home-for-opengc570d/12764) | Guidance on whether `ublue-os/packages`/`ublue-os/akmods` is the right home and which process to follow |
+| COPR publication | Not created yet | Addition of both packages to the intended COPR and successful x86_64 builds |
+| Signed kernel integration | Not created yet | Inclusion in the appropriate OGC/OGC-LTS akmods group and signed-module artifacts |
+| Bazzite delivery | Not created yet | Package selection in Bazzite, image build success, and installation on a released or testing image |
+
+Record decisions from the Discourse topic in the GitHub issue or pull request
+when they materially change the proposed scope, but avoid duplicating routine
+status messages across all three discussions.
+
 ## Package request: ublue-os/packages
 
 ### Describe the package

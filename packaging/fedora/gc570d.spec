@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
 Name:           gc570d
-Version:        1.0.6
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Integration files for the OpenGC570D capture-card driver
 License:        GPL-2.0-only
@@ -39,9 +39,14 @@ install -D -m 0644 config/wireplumber/51-gc570d.conf \
 %doc README.md NOTICE.md MAINTAINERS.md SECURITY.md CONTRIBUTING.md
 %doc docs/DATA_PROVENANCE.md docs/INSTALL.md docs/LEGAL.md
 %doc docs/PACKAGING.md docs/REVERSE_ENGINEERING.md docs/STATUS.md docs/USAGE.md
+%doc docs/bazzite/README.md docs/bazzite/TROUBLESHOOTING.md
 %{_datadir}/wireplumber/wireplumber.conf.d/51-gc570d.conf
 
 %changelog
+* Wed Dec 23 2026 neoyagami <neoyagami@gmail.com> - 1.0.7-1
+- Add the local Bazzite AKMOD and rpm-ostree maintenance workflow
+- Document official-integration status, rollback and troubleshooting
+
 * Mon Nov 02 2026 neoyagami <neoyagami@gmail.com> - 1.0.6-1
 - Document validated 5.1 LPCM passthrough and resilient stereo capture
 - Include standalone HDMI IN 1 and lower-resolution hardware capture support

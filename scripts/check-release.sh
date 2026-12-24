@@ -51,6 +51,8 @@ for required in \
 	MAINTAINERS.md \
 	SECURITY.md \
 	docs/DATA_PROVENANCE.md \
+	docs/bazzite/README.md \
+	docs/bazzite/TROUBLESHOOTING.md \
 	docs/PACKAGING.md \
 	docs/REVERSE_ENGINEERING.md \
 	packaging/fedora/README.md \
@@ -77,6 +79,7 @@ for required in \
 	data/gc570d_hdr_lut_3000.inc \
 	data/gc570d_no_signal_640x360.inc \
 	scripts/check-toolchain-selection.sh \
+	scripts/build-bazzite-akmod-rpms.sh \
 	scripts/check-fedora-packaging.sh \
 	scripts/generate-no-signal-asset.sh
 do

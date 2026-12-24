@@ -7,7 +7,7 @@
 %global upstream_name OpenGC570D
 
 Name:           %{kmod_name}-kmod
-Version:        1.0.6
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Linux kernel module for the AVerMedia Live Gamer DUO GC570D
 License:        GPL-2.0-only
@@ -60,6 +60,10 @@ done
 %{?akmod_install}
 
 %changelog
+* Wed Dec 23 2026 neoyagami <neoyagami@gmail.com> - 1.0.7-1
+- Add the documented local Bazzite AKMOD deployment workflow
+- Keep official Universal Blue integration separate from local builds
+
 * Mon Nov 02 2026 neoyagami <neoyagami@gmail.com> - 1.0.6-1
 - Add standalone HDMI IN 1 and lower-resolution hardware capture support
 - Preserve 5.1 LPCM passthrough with robust stereo-capture recovery
